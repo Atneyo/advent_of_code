@@ -7,6 +7,7 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 # Day 9: Movie Theater 
 
+# it's an heuristic if we want to be sure of the result for every input, we need to go through every pair of tiles
 def part1(input_path: str) -> int:
 
     tiles = []
@@ -107,6 +108,6 @@ def in_polygone(opposite_corners: list, polygon: list) -> bool:
 
 if '__main__'==__name__:
     print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    # print(f'Part 1 - input: {part1(INPUT_PATH)}')
+    # print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
+    # print(f'Part 2 - input: {part2(INPUT_PATH)}')
