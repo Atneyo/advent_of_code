@@ -5,7 +5,7 @@ SCRIPT_DIR = Path(__file__).resolve().parent
 INPUT_PATH = SCRIPT_DIR / "input.txt"
 SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
-# Day X: 
+# Day 1: Dusty Shed
 
 def part1(input_path: str) -> int:
 
