@@ -84,10 +84,25 @@ Display the launcher help:
 python .\main.py -h
 ```
 
-Run Day 8 of 2025:
+Run both parts against the sample and personal input for Day 8 of 2025:
 
 ```powershell
 python .\main.py 2025 8
+```
+
+Choose a dataset with `--dataset` (`sample`, `input`, or `all`) and a part with
+`--part` (`1`, `2`, or `all`). Both options default to `all`, preserving the
+four-answer output:
+
+```powershell
+# Part 1 using the sample
+python .\main.py 2025 8 --dataset sample --part 1
+
+# Both parts using the personal input
+python .\main.py 2025 8 --dataset input
+
+# Part 2 using both the sample and personal input
+python .\main.py 2025 8 --part 2
 ```
 
 This command automatically searches for:
@@ -96,9 +111,11 @@ This command automatically searches for:
 2025/day8/solution.py
 ```
 
-It then executes the file with the active Python interpreter. If the solution or directory does not exist, the launcher prints a message indicating that the solution was not found.
+It imports the solution and calls its `part1` and/or `part2` functions with the
+selected input file. If the solution or selected input file does not exist, the
+launcher reports an error.
 
-## Run a day directly
+## Day solution format
 
 A solution can also be run from the repository root:
 
@@ -121,7 +138,9 @@ Both functions receive the path to an input file and usually return the answer f
 
 ## Benchmarks
 
-The benchmark script measures the average execution time of `part1` and `part2`. Each function is executed 20 times using `timeit`.
+The benchmark script measures the average execution time of `part1` and `part2`. Each function is executed 20 times by default using `timeit`.
+
+### Benchmark report
 
 Create a benchmark report for a year from the repository root:
 
@@ -138,7 +157,7 @@ python .\benchmarks\create_benchmark.py
 The report is saved to:
 
 ```text
-benchmarks/bench_2026.txt
+benchmarks/bench_year.txt
 ```
 
 For each implemented day containing a valid input, the script generates two measurements:
@@ -151,6 +170,21 @@ For each implemented day containing a valid input, the script generates two meas
 
 Days without `solution.py`, `input.txt`, or an implemented function are ignored. Units are automatically displayed in microseconds (`µs`), milliseconds (`ms`), or seconds (`s`).
 
-A report is already available for 2025:
+Reports are already available for 2025 and 2026:
 
 - [benchmarks/bench_2025.txt](benchmarks/bench_2025.txt)
+- [benchmarks/bench_2026.txt](benchmarks/bench_2026.txt)
+
+### Benchmark one day
+
+You can benchmark one day without writing a report. By default, both parts are
+measured on `input.txt` and the result is printed; use `--part` to select one
+part and `--number` to change the number of executions:
+
+```powershell
+# Both parts of Day 3, 20 runs per part
+python .\benchmarks\create_benchmark.py 2026 --day 3
+
+# Only Part 1, averaged over 100 runs
+python .\benchmarks\create_benchmark.py 2026 --day 3 --part 1 --number 100
+```
