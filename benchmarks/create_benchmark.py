@@ -3,10 +3,14 @@ import importlib.util
 from pathlib import Path
 import sys
 import timeit
-from tabulate import tabulate
 from typing import Callable
+from tabulate import tabulate
 
 PROJECT_ROOT = Path(__file__).resolve().parent.parent
+sys.path.insert(0, str(PROJECT_ROOT))
+
+from utils import read_file
+
 BENCHS_DIR = Path(__file__).resolve().parent
 
 
@@ -22,7 +26,7 @@ def positive_int(value: str) -> int:
 
 
 def load_day_module(year: int, day: int):
-    """Load solution.py module and input.txt file if existing."""
+    """Load solution.py and the contents of input.txt if both exist."""
     day_dir = PROJECT_ROOT / str(year) / f"day{day}"
     solution_path = day_dir / "solution.py"
     input_path = day_dir / "input.txt"
@@ -39,16 +43,16 @@ def load_day_module(year: int, day: int):
     module = importlib.util.module_from_spec(spec)
     sys.modules[spec.name] = module
     spec.loader.exec_module(module)
-    return module, str(input_path)
+    return module, read_file(input_path)
 
 
 def measure_function(
-    func: Callable[[str], object], input_path: str, number: int = 20
+    func: Callable[[str], object], input_data: str, number: int = 20
 ) -> float:
     """Return the average execution time in seconds."""
     if number < 1:
         raise ValueError("number must be greater than zero")
-    timer = timeit.Timer(lambda: func(input_path))
+    timer = timeit.Timer(lambda: func(input_data))
     return timer.timeit(number=number) / number
 
 
@@ -62,10 +66,10 @@ def format_duration(mean_time_sec: float) -> str:
 
 
 def bench_function(
-    func: Callable[[str], object], input_path: str, number: int = 20
+    func: Callable[[str], object], input_data: str, number: int = 20
 ) -> str:
     """Measure average function execution time and format it cleanly."""
-    return format_duration(measure_function(func, input_path, number))
+    return format_duration(measure_function(func, input_data, number))
 
 
 def benchmark_day(
@@ -79,7 +83,7 @@ def benchmark_day(
     if number < 1:
         raise ValueError("number must be greater than zero")
 
-    module, input_path = load_day_module(year, day)
+    module, input_data = load_day_module(year, day)
     if module is None:
         raise FileNotFoundError(
             f"No solution.py and input.txt found for {year}/day{day}"
@@ -93,7 +97,7 @@ def benchmark_day(
             raise ValueError(
                 f"Part {selected_part} is not implemented for {year}/day{day}"
             )
-        results[selected_part] = measure_function(func, input_path, number)
+        results[selected_part] = measure_function(func, input_data, number)
     return results
 
 
@@ -107,7 +111,7 @@ def generate_year_benchmark_report(year: int, number: int = 20) -> Path:
 
     # Go through the 25 days of AOC
     for day in range(1, 26):
-        module, input_path = load_day_module(year, day)
+        module, input_data = load_day_module(year, day)
 
         if module is None:
             continue  # Day not implemented
@@ -116,10 +120,10 @@ def generate_year_benchmark_report(year: int, number: int = 20) -> Path:
         p2_time = "N/A"
 
         if hasattr(module, "part1"):
-            p1_time = bench_function(module.part1, input_path, number)
+            p1_time = bench_function(module.part1, input_data, number)
 
         if hasattr(module, "part2"):
-            p2_time = bench_function(module.part2, input_path, number)
+            p2_time = bench_function(module.part2, input_data, number)
 
         table_data.append([f"Day {day:02d}", p1_time, p2_time])
 

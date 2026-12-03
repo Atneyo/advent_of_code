@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 
 # find directory where solution.py is
@@ -7,11 +8,11 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 # Day 1: Dusty Shed
 
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
 
     occurrences = dict()
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             id = line.strip()
             if occurrences.get(id):
@@ -33,11 +34,11 @@ def part1(input_path: str) -> int:
                 
     return int(maxs_id[0])*int(maxs_id[1])*int(maxs_id[2])
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
 
     occurrences = dict()
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             id = line.strip()
             if occurrences.get(id):
@@ -59,7 +60,11 @@ def part2(input_path: str) -> int:
     return int(mins_id[0])*int(mins_id[1])*int(mins_id[2])
 
 if '__main__'==__name__:
-    print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    import sys
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
+    from utils import read_file
+
+    print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
+    print(f'Part 1 - input: {part1(read_file(INPUT_PATH))}')
+    print(f'Part 2 - sample: {part2(read_file(SAMPLE_PATH))}')
+    print(f'Part 2 - input: {part2(read_file(INPUT_PATH))}')

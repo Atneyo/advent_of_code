@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 from functools import cache
 
@@ -8,12 +9,12 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 # Day 7: Laboratories
 
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
 
     beams=[]
     split_nb = 0
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             # find the first beam
             if beams==[]:
@@ -43,11 +44,11 @@ class TreeNode:
         self.left=None
         self.right=None
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
 
     beams=[]
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             # find the first beam
             if beams==[]:
@@ -90,7 +91,11 @@ def count_all_paths_from_tree(node: TreeNode):
         return count_all_paths_from_tree(node.left)+count_all_paths_from_tree(node.right)
 
 if '__main__'==__name__:
-    print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    import sys
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
+    from utils import read_file
+
+    print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
+    print(f'Part 1 - input: {part1(read_file(INPUT_PATH))}')
+    print(f'Part 2 - sample: {part2(read_file(SAMPLE_PATH))}')
+    print(f'Part 2 - input: {part2(read_file(INPUT_PATH))}')

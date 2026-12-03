@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 
 # find directory where solution.py is
@@ -7,9 +8,9 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 # Day 2: Fulminating Farmland 
 
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             program = list(line.strip())
 
@@ -28,8 +29,8 @@ def part1(input_path: str) -> int:
             dep_value=dest_value
     return result
 
-def part1_v2(input_path: str) -> int:
-    with open(input_path, "r") as file:
+def part1_v2(input_data: str) -> int:
+    with StringIO(input_data) as file:
         for line in file:
             program = list(line.strip())
 
@@ -47,12 +48,12 @@ def part1_v2(input_path: str) -> int:
         dep_value=dest_value
     return result
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
 
     occurences = [0]*6
     positions = {'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             for c in line.strip():
                 occurences[positions[c]]+=1
@@ -72,13 +73,17 @@ def part2(input_path: str) -> int:
 
     return result
 
-def part2_v2(input_path):
-    with open(input_path, "r") as file:
+def part2_v2(input_data):
+    with StringIO(input_data) as file:
             for line in file:
                 return 6*len(line.strip())-5
 
 if '__main__'==__name__:
-    print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    import sys
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
+    from utils import read_file
+
+    print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
+    print(f'Part 1 - input: {part1(read_file(INPUT_PATH))}')
+    print(f'Part 2 - sample: {part2(read_file(SAMPLE_PATH))}')
+    print(f'Part 2 - input: {part2(read_file(INPUT_PATH))}')

@@ -3,6 +3,8 @@ import importlib.util
 import sys
 from pathlib import Path
 
+from utils import read_file
+
 BASE_DIR = Path(__file__).resolve().parent
 
 
@@ -46,14 +48,18 @@ def main():
 
     datasets = ("sample", "input") if args.dataset == "all" else (args.dataset,)
     parts = ("1", "2") if args.part == "all" else (args.part,)
+    input_data: dict[str, str] = {}
+
+    for dataset in datasets:
+        input_path = day_dir / f"{dataset}.txt"
+        if not input_path.is_file():
+            parser.error(f"{dataset.capitalize()} file not found: {input_path}")
+        input_data[dataset] = read_file(input_path)
 
     for part in parts:
         solve = getattr(solution, f"part{part}")
         for dataset in datasets:
-            input_path = day_dir / f"{dataset}.txt"
-            if not input_path.is_file():
-                parser.error(f"{dataset.capitalize()} file not found: {input_path}")
-            print(f"Part {part} - {dataset}: {solve(str(input_path))}")
+            print(f"Part {part} - {dataset}: {solve(input_data[dataset])}")
 
 if __name__ == "__main__":
     main()

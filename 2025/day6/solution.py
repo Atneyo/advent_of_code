@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 import operator
 
@@ -11,11 +12,11 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 operators = {'+': operator.add, '*' : operator.mul}
 neutral_value = {'+' : 0, '*' : 1}
 
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
 
     result = 0
     problems = []
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             problems.append(line.split())
     for i in range(len(problems[0])):
@@ -25,11 +26,11 @@ def part1(input_path: str) -> int:
         result+=sub_result
     return result
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
     result=0
     problems = []
     
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         line_list = list(file)
         for line in line_list[:len(line_list)-1]:
             problems.append(list(line))
@@ -53,7 +54,11 @@ def part2(input_path: str) -> int:
     return result+sub_result
 
 if '__main__'==__name__:
-    print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    import sys
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
+    from utils import read_file
+
+    print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
+    print(f'Part 1 - input: {part1(read_file(INPUT_PATH))}')
+    print(f'Part 2 - sample: {part2(read_file(SAMPLE_PATH))}')
+    print(f'Part 2 - input: {part2(read_file(INPUT_PATH))}')

@@ -56,6 +56,9 @@ advent_of_code/
 │   └── create_benchmark.py
 ├── templates/
 │   └── solution.py
+├── utils/
+│   ├── __init__.py
+│   └── file_utils.py
 ├── main.py
 ├── requirements.txt
 └── README.md
@@ -67,6 +70,7 @@ advent_of_code/
 - `sample.txt` contains the example provided in the puzzle statement.
 - `solution.py` contains the two solution functions.
 - `benchmarks/` contains the benchmark script and reports.
+- `utils/file_utils.py` contains shared helpers for file-related operations.
 - `templates/solution.py` is used as a template for creating a new solution.
 
 ## Run a solution
@@ -126,19 +130,19 @@ python .\2025\day8\solution.py
 Each `solution.py` file should follow this interface:
 
 ```python
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
     ...
 
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
     ...
 ```
 
-Both functions receive the path to an input file and usually return the answer for their corresponding part.
+Both functions receive the complete contents of the input file as a string and usually return the answer for their corresponding part. The shared `utils.read_file(path)` helper reads a text file and returns that string.
 
 ## Benchmarks
 
-The benchmark script measures the average execution time of `part1` and `part2`. Each function is executed 20 times by default using `timeit`.
+The benchmark script reads the input once, outside the timed section, then measures the average execution time of `part1` and `part2`. Each function is executed 20 times by default using `timeit`.
 
 ### Benchmark report
 
@@ -175,7 +179,7 @@ Reports are already available for 2025 and 2026:
 - [benchmarks/bench_2025.txt](benchmarks/bench_2025.txt)
 - [benchmarks/bench_2026.txt](benchmarks/bench_2026.txt)
 
-### Benchmark one day
+### Day Benchmark
 
 You can benchmark one day without writing a report. By default, both parts are
 measured on `input.txt` and the result is printed; use `--part` to select one
@@ -188,3 +192,4 @@ python .\benchmarks\create_benchmark.py 2026 --day 3
 # Only Part 1, averaged over 100 runs
 python .\benchmarks\create_benchmark.py 2026 --day 3 --part 1 --number 100
 ```
+

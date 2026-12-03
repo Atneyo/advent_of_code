@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 
 # find directory where solution.py is
@@ -7,9 +8,9 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 # Day 3: Lobby
 
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
 
-    file = open(input_path, 'r')
+    file = StringIO(input_data)
 
     result = 0
     for line in file:
@@ -32,9 +33,9 @@ def part1(input_path: str) -> int:
     file.close()
     return result
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
     nb =12 # number of batteries to find per line
-    file = open(input_path, 'r')
+    file = StringIO(input_data)
 
     result = 0
     for line in file:
@@ -58,7 +59,11 @@ def part2(input_path: str) -> int:
     return result
 
 if '__main__'==__name__:
-    print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    import sys
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
+    from utils import read_file
+
+    print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
+    print(f'Part 1 - input: {part1(read_file(INPUT_PATH))}')
+    print(f'Part 2 - sample: {part2(read_file(SAMPLE_PATH))}')
+    print(f'Part 2 - input: {part2(read_file(INPUT_PATH))}')

@@ -1,3 +1,4 @@
+from io import StringIO
 from pathlib import Path
 from math import sqrt
 
@@ -8,11 +9,11 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 # Day 8: Playground
 
-def part1(input_path: str) -> int:
+def part1(input_data: str) -> int:
 
     boxes=[]
 
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             boxes.append([int(i) for i in line.strip().split(",")])
 
@@ -79,11 +80,11 @@ def distance(v1,v2):
     e=(v2[0]-v1[0])**2+(v2[1]-v1[1])**2+(v2[2]-v1[2])**2
     return sqrt(e)
 
-def part2(input_path: str) -> int:
+def part2(input_data: str) -> int:
 
     boxes=[]
     
-    with open(input_path, "r") as file:
+    with StringIO(input_data) as file:
         for line in file:
             boxes.append([int(i) for i in line.strip().split(",")])
 
@@ -134,6 +135,11 @@ def part2(input_path: str) -> int:
 
 if '__main__'==__name__:
     # print(f'Part 1 - sample: {part1(SAMPLE_PATH)}')
-    print(f'Part 1 - input: {part1(INPUT_PATH)}')
-    print(f'Part 2 - sample: {part2(SAMPLE_PATH)}')
-    print(f'Part 2 - input: {part2(INPUT_PATH)}')
+    import sys
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
+    from utils import read_file
+
+    # print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
+    print(f'Part 1 - input: {part1(read_file(INPUT_PATH))}')
+    print(f'Part 2 - sample: {part2(read_file(SAMPLE_PATH))}')
+    print(f'Part 2 - input: {part2(read_file(INPUT_PATH))}')
