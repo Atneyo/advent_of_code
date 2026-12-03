@@ -12,13 +12,13 @@ def part1(input_data: str) -> int:
 
     occurrences = dict()
 
-    with StringIO(input_data) as file:
-        for line in file:
-            id = line.strip()
-            if occurrences.get(id):
-                occurrences[id]+=1
-            else:
-                occurrences[id]=1
+    file = input_data.split('\n')
+    for line in file:
+        id = line.strip()
+        if occurrences.get(id):
+            occurrences[id]+=1
+        else:
+            occurrences[id]=1
     
     maxs = [0]*3
     maxs_id = [0]*3
@@ -38,13 +38,13 @@ def part2(input_data: str) -> int:
 
     occurrences = dict()
 
-    with StringIO(input_data) as file:
-        for line in file:
-            id = line.strip()
-            if occurrences.get(id):
-                occurrences[id]+=1
-            else:
-                occurrences[id]=1
+    file = input_data.split("\n")
+    for line in file:
+        id = line.strip()
+        if occurrences.get(id):
+            occurrences[id]+=1
+        else:
+            occurrences[id]=1
 
     mins = [None]*3
     mins_id = [0]*3

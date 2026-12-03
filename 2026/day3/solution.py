@@ -10,11 +10,7 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 def part1(input_data: str) -> int:
 
-    forest = []
-
-    with StringIO(input_data) as file:
-        for line in file:
-            forest.append(list(line.strip()))
+    forest = input_data.split("\n")
 
     result = 0
 
@@ -30,13 +26,11 @@ def part1(input_data: str) -> int:
     
     return result
 
-def part2(input_data: str) -> int:
+def part2_v2(input_data: str) -> int:
 
     forest = []
     
-    with StringIO(input_data) as file:
-        for line in file:
-            forest.append(list(line.strip()))
+    forest = input_data.split("\n")
 
     result = 0
 
@@ -66,18 +60,17 @@ def part2(input_data: str) -> int:
     
     return result//4
 
-def part2_v2(input_data: str) -> int:
+def part2(input_data: str) -> int:
 
+    forest = input_data.split("\n")
     trees = []
-    forest = []
 
     line_index = 0
-    with StringIO(input_data) as file:
-        for line in file:
-            forest.append(list(line.strip()))
-            for i in range(len(line.strip())):
+    for line in forest:
+        for i in range(len(line)):
+            if line[i]=="#":
                 trees.append([i,line_index])
-            line_index+=1
+        line_index+=1
 
     result=0
     for i in range(len(trees)):

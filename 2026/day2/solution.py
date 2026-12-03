@@ -10,9 +10,9 @@ SAMPLE_PATH = SCRIPT_DIR / "sample.txt"
 
 def part1(input_data: str) -> int:
 
-    with StringIO(input_data) as file:
-        for line in file:
-            program = list(line.strip())
+    file = input_data.split("\n")
+    for line in file:
+        program = list(line.strip())
 
     result = 0
 
@@ -30,9 +30,9 @@ def part1(input_data: str) -> int:
     return result
 
 def part1_v2(input_data: str) -> int:
-    with StringIO(input_data) as file:
-        for line in file:
-            program = list(line.strip())
+    file = input_data.split("\n")
+    for line in file:
+        program = list(line.strip())
 
     result = 0
 
@@ -53,10 +53,10 @@ def part2(input_data: str) -> int:
     occurences = [0]*6
     positions = {'r':0, 'o':1, 'y':2, 'g':3, 'b':4, 'v':5}
 
-    with StringIO(input_data) as file:
-        for line in file:
-            for c in line.strip():
-                occurences[positions[c]]+=1
+    file = input_data.split("\n")
+    for line in file:
+        for c in line.strip():
+            occurences[positions[c]]+=1
 
     result=0
     dep_value = 0
@@ -74,9 +74,9 @@ def part2(input_data: str) -> int:
     return result
 
 def part2_v2(input_data):
-    with StringIO(input_data) as file:
-            for line in file:
-                return 6*len(line.strip())-5
+    file = input_data.split("\n")
+    for line in file:
+        return 6*len(line.strip())-5
 
 if '__main__'==__name__:
     import sys
