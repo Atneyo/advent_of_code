@@ -9,6 +9,7 @@ The solutions are organized by year and day. Each day contains my personal input
 - [Requirements](#requirements)
 - [Installation](#installation)
 - [Project structure](#project-structure)
+- [Initialize a day](#initialize-a-day)
 - [Run a solution](#run-a-solution)
 - [Run a day directly](#run-a-day-directly)
 - [Benchmarks](#benchmarks)
@@ -54,6 +55,8 @@ advent_of_code/
 ├── benchmarks/
 │   ├── bench_2025.txt
 │   └── create_benchmark.py
+├── scripts/
+│   └── init_day.py
 ├── templates/
 │   └── solution.py
 ├── utils/
@@ -72,6 +75,18 @@ advent_of_code/
 - `benchmarks/` contains the benchmark script and reports.
 - `utils/file_utils.py` contains shared helpers for file-related operations.
 - `templates/solution.py` is used as a template for creating a new solution.
+
+## Initialize a day
+
+Run the initializer from the repository root:
+
+```powershell
+python .\scripts\init_day.py 2026 4
+```
+
+The script creates empty `input.txt` and `sample.txt` files, plus `solution.py`
+copied from the solution template. If that day's directory already exists, it
+exits without changing any files.
 
 ## Run a solution
 
