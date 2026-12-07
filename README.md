@@ -84,9 +84,12 @@ Run the initializer from the repository root:
 python .\scripts\init_day.py 2026 4
 ```
 
-The script creates empty `input.txt` and `sample.txt` files, plus `solution.py`
-copied from the solution template. If that day's directory already exists, it
-exits without changing any files.
+The script fetches the puzzle title from its public Advent of Code page, then
+creates empty `input.txt` and `sample.txt` files and a `solution.py` copied from
+the template with its `Day X:` comment replaced by the actual day and title.
+If that day's directory already exists, it exits without making a network
+request or changing any files. The puzzle page must be available to fetch its
+title.
 
 ## Run a solution
 
