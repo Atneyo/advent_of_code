@@ -17,7 +17,7 @@ def part2(input_data: str) -> int:
 
 if '__main__'==__name__:
     import sys
-    sys.path.insert(0, str(SCRIPT_DIR.parent))
+    sys.path.insert(0, str(SCRIPT_DIR.parents[1]))
     from utils import read_file
 
     print(f'Part 1 - sample: {part1(read_file(SAMPLE_PATH))}')
